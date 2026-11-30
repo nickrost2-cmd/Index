@@ -1,0 +1,1287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDEN RAIN | Luxury Umbrellas</title>
+
+<style>
+:root {
+    --gold: #d4af37;
+    --dark: #101010;
+    --panel: #1a1a1a;
+    --muted: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button { cursor: pointer; }
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        linear-gradient(115deg, transparent 48%,
+        #d4af3710 49%, transparent 50%),
+        linear-gradient(25deg, transparent 48%,
+        #d4af370c 49%, transparent 50%);
+    background-size: 300px 300px;
+    animation: backgroundMove 15s linear infinite;
+}
+
+@keyframes backgroundMove {
+    from { background-position: 0 0; }
+    to { background-position: 300px 300px; }
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #101010ed;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #d4af3760;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.cart-button {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    padding: 12px 18px;
+    transition: .3s;
+}
+
+.cart-button:hover {
+    background: var(--gold);
+    color: black;
+    box-shadow: 0 0 20px #d4af3760;
+}
+
+#cart-count {
+    display: inline-block;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: linear-gradient(120deg,#101010 45%,#302715);
+}
+
+.hero-content {
+    flex: 1;
+    animation: slideLeft 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 80px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.gold { color: var(--gold); }
+
+.hero p {
+    color: #aaa;
+    line-height: 1.9;
+    max-width: 470px;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    flex: 1;
+    overflow: hidden;
+    height: 460px;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 35px #d4af3715;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s;
+}
+
+.hero-image:hover img {
+    transform: scale(1.08);
+}
+
+.btn {
+    background: var(--gold);
+    color: #111;
+    padding: 15px 28px;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #d4af3750;
+}
+
+/* PRODUCTS */
+
+.products {
+    padding: 100px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.toolbar input,
+.toolbar select {
+    padding: 13px;
+    background: #1b1b1b;
+    color: white;
+    border: 1px solid #555;
+    outline: none;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--gold);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 28px;
+}
+
+.product {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid #333;
+    padding: 15px;
+    transition: .4s;
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.product.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product:hover {
+    border-color: var(--gold);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #0008;
+}
+
+.product-image {
+    width: 100%;
+    height: 270px;
+    overflow: hidden;
+    cursor: zoom-in;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s;
+}
+
+.product:hover .product-image img {
+    transform: scale(1.08);
+}
+
+.product-image::after {
+    content: "VIEW DETAILS";
+    position: absolute;
+    inset: auto 0 0;
+    padding: 15px;
+    text-align: center;
+    background: #000a;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: .3s;
+}
+
+.product:hover .product-image::after {
+    opacity: 1;
+}
+
+.product h3 {
+    margin: 20px 0 10px;
+}
+
+.product p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 40px;
+}
+
+.product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.add-btn {
+    background: var(--gold);
+    color: #111;
+    border: none;
+    padding: 11px 16px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.add-btn:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.favorite {
+    position: absolute;
+    right: 25px;
+    top: 25px;
+    z-index: 2;
+    background: #111c;
+    border: none;
+    color: white;
+    font-size: 25px;
+    padding: 5px 10px;
+    transition: .3s;
+}
+
+.favorite.active {
+    color: #ff4565;
+    animation: heartBeat .4s;
+}
+
+/* PRODUCT DETAILS FULLSCREEN */
+
+.detail-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: #000e;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+}
+
+.detail-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.detail-window {
+    width: 100%;
+    max-width: 1250px;
+    height: min(720px, 90vh);
+    background: #181818;
+    border: 1px solid #d4af37;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    position: relative;
+    overflow: auto;
+    transform: scale(.92) translateY(20px);
+    transition: .4s;
+}
+
+.detail-modal.active .detail-window {
+    transform: scale(1) translateY(0);
+}
+
+.detail-image {
+    background: #111;
+    min-height: 400px;
+    overflow: hidden;
+}
+
+.detail-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: imageReveal .8s ease;
+}
+
+.detail-info {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.detail-info .category {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.detail-info h2 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.detail-info .rating {
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.detail-info .description {
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.detail-price {
+    color: var(--gold);
+    font-size: 35px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.specs {
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    padding: 20px 0;
+    margin-bottom: 25px;
+}
+
+.specs div {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.specs span:last-child {
+    color: white;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.detail-actions select {
+    background: #222;
+    color: white;
+    border: 1px solid var(--gold);
+    padding: 12px;
+}
+
+.detail-actions .btn {
+    flex: 1;
+}
+
+.close-detail {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    z-index: 5;
+    border: none;
+    background: #111c;
+    color: white;
+    font-size: 32px;
+    width: 45px;
+    height: 45px;
+    transition: .3s;
+}
+
+.close-detail:hover {
+    color: var(--gold);
+    transform: rotate(90deg);
+}
+
+/* BANNER */
+
+.banner {
+    min-height: 380px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(#000b,#000b),
+        url("https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1600&q=85")
+        center/cover;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.banner h2 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.banner p {
+    color: #ddd;
+    line-height: 1.8;
+}
+
+/* CART */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 29;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: -500px;
+    width: min(450px,100%);
+    height: 100%;
+    background: #181818;
+    border-left: 1px solid var(--gold);
+    z-index: 30;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    transition: .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.cart-panel.active { right: 0; }
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 30px;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.cart-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    animation: slideLeft .3s ease;
+}
+
+.cart-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.cart-info { flex: 1; }
+
+.cart-info p {
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.quantity button {
+    background: #333;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+}
+
+.remove {
+    color: #f66;
+    background: transparent;
+    border: none;
+    font-size: 23px;
+}
+
+.cart-footer {
+    border-top: 1px solid #555;
+    padding-top: 20px;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.checkout-btn { width: 100%; }
+
+.empty {
+    color: #999;
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* CHECKOUT */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #000d;
+    padding: 20px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    width: 100%;
+    max-width: 430px;
+    background: #1b1b1b;
+    border: 1px solid var(--gold);
+    padding: 30px;
+    animation: popIn .35s ease;
+}
+
+.modal-content h2 { margin-bottom: 20px; }
+
+.modal-content input {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 13px;
+    background: #111;
+    border: 1px solid #555;
+    color: white;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.modal-content button { width: 100%; margin-top: 10px; }
+
+.cancel {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid #555;
+    padding: 12px;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 60;
+    background: var(--gold);
+    color: black;
+    padding: 16px 25px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .4s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    padding: 35px;
+    text-align: center;
+    color: #888;
+    border-top: 1px solid var(--gold);
+}
+
+/* ANIMATIONS */
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-35px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes imageReveal {
+    from { opacity: .3; transform: scale(1.08); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartBeat {
+    50% { transform: scale(1.35); }
+}
+
+@media(max-width: 850px) {
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+    .detail-info { padding: 35px 25px; }
+}
+
+@media(max-width: 650px) {
+    header { flex-wrap: wrap; }
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+    .hero { flex-direction: column; }
+    .hero-image { width: 100%; height: 300px; }
+    .product-grid { grid-template-columns: 1fr; }
+
+    .detail-window {
+        grid-template-columns: 1fr;
+        height: 90vh;
+    }
+
+    .detail-image { min-height: 270px; height: 35vh; }
+    .detail-info { padding: 25px; }
+    .detail-info h2 { font-size: 28px; }
+    .detail-info .description { margin-bottom: 15px; }
+    .specs { padding: 12px 0; margin-bottom: 15px; }
+    .banner h2 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GOLDEN RAIN.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Collection</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>RAIN IS NOT<br>THE <span class="gold">LIMIT.</span></h1>
+        <p>
+            Discover premium umbrellas designed for elegance,
+            durability and everyday comfort. Stay stylish,
+            whatever the weather.
+        </p>
+        <a href="#products" class="btn">EXPLORE COLLECTION</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=85"
+             alt="Rainy city">
+    </div>
+</section>
+
+<section class="products" id="products">
+
+    <h2 class="section-title">OUR <span class="gold">COLLECTION</span></h2>
+    <p class="subtitle">Discover your perfect umbrella.</p>
+
+    <div class="toolbar">
+        <input id="search" placeholder="Search products...">
+
+        <select id="sort" onchange="renderProducts()">
+            <option value="default">Sort by</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+
+        <select id="category" onchange="renderProducts()">
+            <option value="all">All Products</option>
+            <option value="classic">Classic</option>
+            <option value="premium">Premium</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<section class="banner" id="about">
+    <div>
+        <h2>MAKE EVERY RAINY DAY ELEGANT.</h2>
+        <p>
+            Rain should never stop your journey.
+            Experience the perfect combination of
+            style, comfort and protection.
+        </p>
+    </div>
+</section>
+
+<footer>
+    © 2026 <span class="gold">GOLDEN RAIN</span> |
+    Elegance in every drop.
+</footer>
+
+<!-- PRODUCT DETAILS -->
+
+<div class="detail-modal" id="detail-modal" onclick="outsideDetail(event)">
+    <div class="detail-window">
+        <button class="close-detail" onclick="closeDetails()">×</button>
+
+        <div class="detail-image">
+            <img id="detail-img" src="" alt="Product">
+        </div>
+
+        <div class="detail-info">
+            <div class="category" id="detail-category">PREMIUM COLLECTION</div>
+            <h2 id="detail-name">Product Name</h2>
+            <div class="rating">★★★★★ <span style="color:#aaa">Premium Quality</span></div>
+            <p class="description" id="detail-description"></p>
+
+            <div class="detail-price" id="detail-price"></div>
+
+            <div class="specs">
+                <div><span>Collection</span><span id="detail-type"></span></div>
+                <div><span>Quality</span><span>Premium</span></div>
+                <div><span>Availability</span><span style="color:#7c7">In Stock</span></div>
+                <div><span>Shipping</span><span>Worldwide</span></div>
+            </div>
+
+            <div class="detail-actions">
+                <select id="detail-quantity">
+                    <option value="1">1 piece</option>
+                    <option value="2">2 pieces</option>
+                    <option value="3">3 pieces</option>
+                    <option value="4">4 pieces</option>
+                    <option value="5">5 pieces</option>
+                </select>
+
+                <button class="btn" id="detail-add">ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+        <h2>YOUR CART</h2>
+        <button class="close-cart" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer">
+        <div class="total">
+            <span>Total:</span>
+            <strong class="gold" id="total">$0</strong>
+        </div>
+
+        <button class="btn checkout-btn" onclick="openCheckout()">
+            PROCEED TO CHECKOUT
+        </button>
+    </div>
+</aside>
+
+<!-- CHECKOUT -->
+
+<div class="modal" id="checkout">
+    <div class="modal-content">
+        <h2 class="gold">CHECKOUT</h2>
+
+        <form id="checkout-form">
+            <input id="customer-name" placeholder="Full Name" required>
+            <input id="customer-phone" type="tel" placeholder="Phone Number" required>
+            <input id="customer-address" placeholder="Delivery Address" required>
+
+            <button class="btn" type="submit">CONFIRM ORDER</button>
+        </form>
+
+        <button class="cancel" onclick="closeCheckout()">CANCEL</button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// PRODUCT DATABASE
+
+const products = [
+    {
+        id: 1,
+        name: "Classic Black",
+        price: 29,
+        category: "classic",
+        image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1000&q=85",
+        description: "A timeless black umbrella designed for everyday elegance. Minimalist appearance, comfortable grip and a sophisticated look."
+    },
+    {
+        id: 2,
+        name: "Golden Edition",
+        price: 49,
+        category: "premium",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=85",
+        description: "An exclusive premium-inspired design for people who appreciate elegant details and modern style."
+    },
+    {
+        id: 3,
+        name: "Storm Defender",
+        price: 59,
+        category: "classic",
+        image: "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=1000&q=85",
+        description: "A practical umbrella for unpredictable weather. Designed for comfort and reliable everyday protection."
+    },
+    {
+        id: 4,
+        name: "Royal Gold",
+        price: 79,
+        category: "premium",
+        image: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1000&q=85",
+        description: "A luxurious collection piece with a distinctive appearance and refined aesthetic."
+    },
+    {
+        id: 5,
+        name: "Urban Rain",
+        price: 39,
+        category: "classic",
+        image: "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1000&q=85",
+        description: "A modern everyday companion inspired by city life and contemporary fashion."
+    },
+    {
+        id: 6,
+        name: "Elite Collection",
+        price: 99,
+        category: "premium",
+        image: "https://images.unsplash.com/photo-1523779917675-b6ed3a42a561?auto=format&fit=crop&w=1000&q=85",
+        description: "Our exclusive collection for customers who want something special. A premium style statement."
+    }
+];
+
+// STORAGE
+
+let cart = JSON.parse(localStorage.getItem("goldenCart") || "[]");
+let favorites = JSON.parse(localStorage.getItem("goldenFavorites") || "[]");
+
+let currentProduct = null;
+
+// RENDER PRODUCTS
+
+function renderProducts() {
+    const grid = document.getElementById("product-grid");
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+    const sort = document.getElementById("sort").value;
+
+    let filtered = products.filter(p =>
+        p.name.toLowerCase().includes(search) &&
+        (category === "all" || p.category === category)
+    );
+
+    if(sort === "low") filtered.sort((a,b) => a.price-b.price);
+    if(sort === "high") filtered.sort((a,b) => b.price-a.price);
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0) {
+        grid.innerHTML = '<p>No products found.</p>';
+        return;
+    }
+
+    filtered.forEach(p => {
+        grid.innerHTML += `
+            <div class="product">
+                <button class="favorite ${favorites.includes(p.id) ? "active" : ""}"
+                    onclick="toggleFavorite(${p.id})">
+                    ${favorites.includes(p.id) ? "♥" : "♡"}
+                </button>
+
+                <div class="product-image" onclick="openDetails(${p.id})">
+                    <img src="${p.image}" alt="${p.name}" loading="lazy">
+                </div>
+
+                <h3>${p.name}</h3>
+                <p>${p.description}</p>
+
+                <div class="product-bottom">
+                    <span class="price">$${p.price}</span>
+                    <button class="add-btn" onclick="addToCart(${p.id})">
+                        ADD +
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+
+    observeProducts();
+}
+
+// SCROLL ANIMATION
+
+function observeProducts() {
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {threshold: 0.1});
+
+    document.querySelectorAll(".product:not(.visible)")
+        .forEach(el => observer.observe(el));
+}
+
+// PRODUCT DETAILS
+
+function openDetails(id) {
+    currentProduct = products.find(p => p.id === id);
+    if(!currentProduct) return;
+
+    document.getElementById("detail-img").src = currentProduct.image;
+    document.getElementById("detail-name").textContent = currentProduct.name;
+    document.getElementById("detail-description").textContent = currentProduct.description;
+    document.getElementById("detail-price").textContent = "$" + currentProduct.price;
+    document.getElementById("detail-type").textContent = currentProduct.category.toUpperCase();
+    document.getElementById("detail-category").textContent =
+        currentProduct.category.toUpperCase() + " COLLECTION";
+
+    document.getElementById("detail-quantity").value = "1";
+
+    document.getElementById("detail-modal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDetails() {
+    document.getElementById("detail-modal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function outsideDetail(event) {
+    if(event.target.id === "detail-modal") closeDetails();
+}
+
+document.getElementById("detail-add").onclick = function() {
+    if(!currentProduct) return;
+
+    const quantity = Number(document.getElementById("detail-quantity").value);
+
+    addToCart(currentProduct.id, quantity);
+    closeDetails();
+};
+
+// ADD TO CART
+
+function addToCart(id, quantity = 1) {
+    const item = cart.find(p => p.id === id);
+
+    if(item) {
+        item.quantity += quantity;
+    } else {
+        cart.push({id, quantity});
+    }
+
+    saveCart();
+    showToast("Added to your cart!");
+}
+
+// SAVE
+
+function saveCart() {
+    localStorage.setItem("goldenCart", JSON.stringify(cart));
+    updateCart();
+}
+
+// QUANTITY
+
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    saveCart();
+}
+
+function removeItem(id) {
+    cart = cart.filter(p => p.id !== id);
+    saveCart();
+    showToast("Product removed.");
+}
+
+// UPDATE CART
+
+function updateCart() {
+    const container = document.getElementById("cart-items");
+
+    let total = 0;
+    let count = 0;
+
+    if(cart.length === 0) {
+        container.innerHTML =
+            '<p class="empty">Your cart is currently empty.</p>';
+    } else {
+        container.innerHTML = "";
+
+        cart.forEach(item => {
+            const product = products.find(p => p.id === item.id);
+            if(!product) return;
+
+            total += product.price * item.quantity;
+            count += item.quantity;
+
+            container.innerHTML += `
+                <div class="cart-item">
+                    <img src="${product.image}" alt="${product.name}">
+
+                    <div class="cart-info">
+                        <h4>${product.name}</h4>
+                        <p>$${product.price}</p>
+
+                        <div class="quantity">
+                            <button onclick="changeQuantity(${product.id},-1)">−</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${product.id},1)">+</button>
+                        </div>
+                    </div>
+
+                    <button class="remove"
+                        onclick="removeItem(${product.id})">×</button>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("cart-count").textContent = count;
+    document.getElementById("total").textContent = "$" + total;
+}
+
+// CART OPEN/CLOSE
+
+function openCart() {
+    document.getElementById("cart-panel").classList.add("active");
+    document.getElementById("overlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeCart() {
+    document.getElementById("cart-panel").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+// FAVORITES
+
+function toggleFavorite(id) {
+    if(favorites.includes(id)) {
+        favorites = favorites.filter(x => x !== id);
+        showToast("Removed from favorites.");
+    } else {
+        favorites.push(id);
+        showToast("Added to favorites!");
+    }
+
+    localStorage.setItem("goldenFavorites", JSON.stringify(favorites));
+    renderProducts();
+}
+
+// SEARCH
+
+document.getElementById("search").addEventListener("input", renderProducts);
+
+// CHECKOUT
+
+function openCheckout() {
+    if(cart.length === 0) {
+        showToast("Your cart is empty!");
+        return;
+    }
+
+    document.getElementById("checkout").classList.add("active");
+}
+
+function closeCheckout() {
+    document.getElementById("checkout").classList.remove("active");
+}
+
+document.getElementById("checkout-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const order = {
+        customer: document.getElementById("customer-name").value.trim(),
+        phone: document.getElementById("customer-phone").value.trim(),
+        address: document.getElementById("customer-address").value.trim(),
+        items: cart,
+        date: new Date().toLocaleString(),
+        total: cart.reduce((sum,item) => {
+            const p = products.find(x => x.id === item.id);
+            return sum + (p ? p.price * item.quantity : 0);
+        },0)
+    };
+
+    if(!order.customer || !order.phone || !order.address) return;
+
+    let orders = JSON.parse(localStorage.getItem("goldenOrders") || "[]");
+    orders.push(order);
+
+    localStorage.setItem("goldenOrders", JSON.stringify(orders));
+
+    cart = [];
+    saveCart();
+
+    closeCheckout();
+    closeCart();
+    this.reset();
+
+    showToast("Order saved successfully! Thank you!");
+});
+
+// NOTIFICATIONS
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+// ESCAPE KEY
+
+document.addEventListener("keydown", function(e) {
+    if(e.key === "Escape") {
+        closeDetails();
+        closeCart();
+        closeCheckout();
+    }
+});
+
+// INITIALIZATION
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
